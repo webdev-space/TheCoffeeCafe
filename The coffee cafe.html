@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coffee House | Kathmandu</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #F9F7F2; /* Soft Cream */
+            --text-color: #4A4036; /* Dark Coffee Bean */
+            --accent-color: #8FBC8F; /* Sage Green */
+            --secondary-bg: #EBE5CE; /* Light Beige */
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--text-color);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1951&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 3rem;
+            max-width: 600px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--text-color);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 20px 20px 0px var(--secondary-bg);
+        }
+
+        /* --- MENU HIGHLIGHTS --- */
+        .menu-preview {
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .menu-preview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .menu-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .price {
+            color: var(--accent-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* --- LOCATION & FOOTER --- */
+        .location {
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 2rem;
+            background-color: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+    <!-- Importing Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">The Coffee House</div>
+        <div class="nav-links">
+            <a href="#about">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#visit">Visit Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Pause. Sip. Breathe.</h1>
+            <p>Experience the finest locally sourced coffee in the heart of Kathmandu. A modern sanctuary for your daily ritual.</p>
+            <a href="#visit" class="btn">Find Us</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="about-text">
+            <h2>Modern Comfort, Timeless Taste</h2>
+            <p>Located just off the bustling streets of Thamel, The Coffee House offers a quiet escape. We believe in the art of slow living. Our beans are ethically sourced, roasted to perfection, and brewed with care.</p>
+            <br>
+            <p>Whether you are looking for a quiet corner to work or a calm space to catch up with friends, our doors are open.</p>
+        </div>
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1347&q=80" alt="Calm Coffee Shop Interior">
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section menu-preview">
+        <h2>Curated Selection</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Signature Pour Over</h3>
+                <span class="price">NPR 450</span>
+                <p>Single-origin beans with notes of chocolate and citrus.</p>
+            </div>
+            <div class="menu-item">
+                <h3>Matcha Latte</h3>
+                <span class="price">NPR 350</span>
+                <p>Ceremonial grade matcha with oat milk and honey.</p>
+            </div>
+            <div class="menu-item">
+                <h3>Artisan Pastries</h3>
+                <span class="price">NPR 250</span>
+                <p>Freshly baked croissants and muffins daily.</p>
+            </div>
+        </div>
+        <br><br>
+        <a href="#" class="btn" style="background-color: var(--accent-color);">View Full Menu</a>
+    </section>
+
+    <!-- Location Section -->
+    <section id="visit" class="section location">
+        <h2>Visit Us</h2>
+        <p>123 Thamel Marg, Kathmandu, Nepal</p>
+        <p>Open Daily: 7:00 AM - 10:00 PM</p>
+        
+        <div class="map-container">
+            <!-- Embedded Google Map pointing to the specific location -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3530.666666666666!2d85.318!3d27.715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQyJzU0LjAiTiA4NcKwMTknMDQuOCJF!5e0!3m2!1sen!2snp!4v1600000000000!5m2!1sen!2snp" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 The Coffee House. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">Designed with calmness in mind.</p>
+    </footer>
+
+</body>
+</html>
